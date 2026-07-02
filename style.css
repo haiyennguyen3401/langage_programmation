@@ -1,0 +1,670 @@
+/*
+  ============================================================
+  FICHIER : style.css
+  ROLE    : L'apparence visuelle du jeu.
+            CSS = Cascading Style Sheets
+            C'est la décoration de notre maison (couleurs,
+            tailles, positions, animations).
+  
+  COMMENT ÇA MARCHE :
+    sélecteur { propriété: valeur; }
+    Ex: body { background-color: black; }
+  ============================================================
+*/
+
+/* 
+  ---- VARIABLES CSS (comme des constantes dans un programme) ----
+  On définit nos couleurs une seule fois ici avec --nom
+  Et on les utilise partout avec var(--nom)
+  Si on veut changer une couleur → on ne change qu'un seul endroit !
+*/
+:root {
+  --bg:      #0d1117;  /* Fond sombre principal */
+  --surface: #161b22;  /* Fond des panneaux */
+  --card:    #21262d;  /* Fond des cartes */
+  --border:  #30363d;  /* Couleur des bordures */
+  --accent:  #58a6ff;  /* Bleu accent principal */
+  --gold:    #f0b429;  /* Jaune/Or pour les scores */
+  --green:   #3fb950;  /* Vert pour les bonnes réponses */
+  --red:     #f85149;  /* Rouge pour les erreurs */
+  --purple:  #bc8cff;  /* Violet pour la devinette */
+  --text:    #e6edf3;  /* Couleur du texte principal */
+  --muted:   #7d8590;  /* Texte secondaire (grisé) */
+  --radius:  10px;     /* Arrondi des coins */
+}
+
+/* 
+  ---- RESET : On remet à zéro les styles par défaut du navigateur ----
+  * = sélecteur universel (tous les éléments)
+  box-sizing: border-box → le padding est INCLUS dans la largeur (plus intuitif)
+*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Styles du corps de la page ---- */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif; /* Police moderne du système */
+  min-height: 100vh; /* vh = viewport height (hauteur de l'écran) */
+}
+
+/* ---- Tous les boutons partagent ces styles de base ---- */
+button {
+  cursor: pointer;     /* Curseur en main au survol */
+  border: none;        /* Pas de bordure par défaut */
+  font-family: inherit; /* Hérite la police du parent */
+  transition: all 0.3s; /* Animation fluide sur toutes les propriétés */
+}
+
+/* 
+  ---- GESTION DES ÉCRANS ----
+  Par défaut, tous les écrans sont cachés (display: none)
+  La classe .active les rend visibles
+  JS ajoute/retire la classe "active" pour naviguer entre les écrans
+*/
+.screen {
+  display: none; /* Caché par défaut */
+}
+
+.screen.active {
+  display: flex;          /* Visible quand .active est ajoutée */
+  flex-direction: column; /* Éléments empilés verticalement */
+  min-height: 100vh;      /* Occupe toute la hauteur de l'écran */
+}
+
+/* Animation d'apparition (fade + glissement) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================ */
+/* ÉCRAN ACCUEIL                                               */
+/* ============================================================ */
+
+#home {
+  align-items: center;   /* Centre horizontalement (flex) */
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  gap: 1.5rem; /* Espace entre les enfants directs */
+  animation: fadeUp 0.4s ease;
+}
+
+.top-home {
+  position: absolute; /* Sort du flux normal */
+  top: 1rem;
+  right: 1rem;
+}
+
+.home-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Le mot "Mot Caché" en couleur accent */
+.home-title span { color: var(--accent); }
+
+.home-sub {
+  color: var(--muted);
+  max-width: 480px;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase; /* Tout en majuscules */
+  letter-spacing: 0.08em;    /* Espacement entre lettres */
+  align-self: flex-start;
+}
+
+/* Grille 2 colonnes pour les modes de jeu */
+.mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 colonnes égales */
+  gap: 1rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+.mode-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.mode-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.mode-card.selected { border-color: var(--accent); background: #1c2a3a; }
+.mode-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+/* Grille 3 colonnes pour les thèmes */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+#theme-section {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.theme-btn {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.theme-btn:hover { border-color: var(--accent); }
+.theme-btn.selected { border-color: var(--accent); background: #1c2a3a; color: var(--accent); }
+
+.diff-row {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.diff-btn {
+  padding: 0.55rem 1.2rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px; /* Très arrondi = style "pill" */
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.diff-btn:hover   { border-color: var(--accent); }
+.diff-btn.selected { border-color: var(--gold); color: var(--gold); }
+
+/* Bouton jouer principal */
+.play-btn {
+  padding: 1rem 3rem;
+  background: var(--accent);
+  color: #0d1117; /* Texte sombre sur fond clair */
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 25px;
+  transition: all 0.3s;
+}
+
+.play-btn:hover { background: #79c0ff; transform: scale(1.04); }
+
+/* Petit bouton icône (classement, fermer) */
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.icon-btn:hover { border-color: var(--accent); }
+
+/* ============================================================ */
+/* ÉCRAN JEU                                                   */
+/* ============================================================ */
+
+#game {
+  padding: 1rem;
+  max-width: 960px;
+  margin: 0 auto; /* Centré */
+  width: 100%;
+  gap: 1rem;
+}
+
+/* Barre du haut avec les statistiques */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap; /* Si pas assez de place, passe à la ligne */
+}
+
+/* Pastille de statistique */
+.stat-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stat-pill b { color: var(--gold); }
+.timer-pill b { color: var(--red); }
+
+/* Barre de progression */
+.progress-wrap {
+  flex: 1;
+  min-width: 80px;
+  height: 6px;
+  background: var(--card);
+  border-radius: 3px;
+  overflow: hidden; /* Cache ce qui dépasse */
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  border-radius: 3px;
+  transition: width 0.5s ease; /* Animation fluide de la progression */
+}
+
+/* Affichage du mot mystère */
+.word-display {
+  text-align: center;
+  letter-spacing: 4px; /* Espacement entre les _ */
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0.5rem;
+}
+
+/* Quand le mot est trouvé : animation dorée */
+.word-display.found {
+  color: var(--gold);
+  animation: glow 1s ease infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 8px var(--gold); }
+  to   { text-shadow: 0 0 24px var(--gold); }
+}
+
+/* Section puzzle */
+.puzzle-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.puzzle-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Grille 4 colonnes × 3 lignes = 12 pièces */
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+/* Une pièce du puzzle */
+.puzzle-piece {
+  aspect-ratio: 1; /* Carré parfait */
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* Pièce révélée (bonne réponse) */
+.puzzle-piece.revealed {
+  border-color: var(--green);
+  background: #0d2818;
+  animation: pop 0.3s ease; /* Petit effet "pop" */
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.9); }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Contenu interne d'une pièce (caché par défaut) */
+.piece-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.4s ease 0.1s; /* Délai de 0.1s après l'animation du conteneur */
+  text-align: center;
+}
+
+/* Quand la pièce est révélée, son contenu apparaît */
+.puzzle-piece.revealed .piece-inner {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.piece-num  { font-size: 0.65rem; color: var(--green); font-weight: 700; margin-bottom: 0.2rem; }
+.piece-word { font-size: 0.75rem; color: var(--text); font-weight: 600; line-height: 1.2; }
+.piece-lock { font-size: 1.2rem; }
+
+/* ---- Zone de question ---- */
+.q-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+
+.q-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* Badge de catégorie (Art, Science, etc.) */
+.q-badge {
+  padding: 0.25rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Couleurs par catégorie */
+.cat-art      { background: #2d1b4e; color: #c39bd3; }
+.cat-science  { background: #1a3a4e; color: #7ec8e3; }
+.cat-histoire { background: #4e3a1a; color: #f0b27a; }
+.cat-geo      { background: #1a4e2d; color: #82e0aa; }
+.cat-culture  { background: #4e1a2d; color: #f1948a; }
+.cat-sport    { background: #1e2d4e; color: #85c1e9; }
+.cat-cuisine  { background: #3a4e1a; color: #b5e082; }
+.cat-musique  { background: #4e1a4e; color: #e082e0; }
+.cat-general  { background: #2a2a2a; color: #aaaaaa; }
+
+.q-num  { font-size: 0.8rem; color: var(--muted); }
+.q-text { font-size: 1rem; line-height: 1.5; margin-bottom: 1rem; font-weight: 500; }
+
+/* Grille 2×2 pour les 4 options de réponse */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+/* Bouton option de réponse */
+.opt {
+  padding: 0.7rem 0.9rem;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s;
+  line-height: 1.3;
+}
+
+.opt:hover:not(:disabled) { border-color: var(--accent); background: #1c2a3a; }
+.opt:disabled { cursor: default; }
+
+/* Bonne réponse = vert */
+.opt.correct { background: #0d2818; border-color: var(--green); color: var(--green); }
+/* Mauvaise réponse sélectionnée = rouge */
+.opt.wrong   { background: #2d0f0f; border-color: var(--red); color: var(--red); }
+/* Révèle la bonne réponse en vert discret */
+.opt.reveal-correct { background: #0d2818; border-color: var(--green); }
+
+/* Barre d'actions sous les options */
+.action-bar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.help-btn {
+  padding: 0.6rem 1.1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+.help-btn:hover    { background: #2a2000; }
+.help-btn:disabled { opacity: 0.4; cursor: default; }
+
+.help-count { font-size: 0.75rem; color: var(--muted); }
+
+/* Bouton "Suivant" : caché jusqu'après avoir répondu */
+.next-btn {
+  padding: 0.6rem 1.4rem;
+  background: var(--accent);
+  color: #0d1117;
+  font-weight: 700;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  display: none; /* JS changera ça en "inline-block" */
+  transition: all 0.3s;
+}
+.next-btn:hover { background: #79c0ff; }
+
+/* ---- Zone de devinette ---- */
+.guess-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.guess-section h3 { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; }
+
+.guess-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.guess-input {
+  flex: 1;
+  padding: 0.6rem 0.9rem;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.guess-input:focus { border-color: var(--accent); }
+
+.guess-btn {
+  padding: 0.6rem 1.2rem;
+  background: var(--purple);
+  color: #fff;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.guess-btn:hover { background: #d2a8ff; }
+
+/* Feedback de la devinette */
+.guess-fb {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  display: none; /* Caché par défaut, JS l'affiche */
+}
+.guess-fb.ok  { background: #0d2818; color: var(--green); display: block; }
+.guess-fb.bad { background: #2d0f0f; color: var(--red);   display: block; }
+
+/* ============================================================ */
+/* ÉCRAN RÉSULTATS                                             */
+/* ============================================================ */
+
+#end {
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  gap: 1.5rem;
+  animation: fadeUp 0.4s ease;
+}
+
+/* Trophée animé qui rebondit */
+.end-trophy {
+  font-size: 5rem;
+  animation: bounce 1s ease infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-12px); }
+}
+
+#end h2 { font-size: 2rem; font-weight: 700; }
+
+/* Grille de stats finales */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-card .val { font-size: 2rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--gold); }
+.stat-card .lbl { font-size: 0.8rem; color: var(--muted); }
+
+/* Badges gagnés */
+.badges { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.badge {
+  background: var(--surface);
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--gold);
+}
+
+.end-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+
+.end-btn {
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.end-btn.primary   { background: var(--accent); color: #0d1117; }
+.end-btn.secondary { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); }
+.end-btn:hover     { transform: scale(1.03); opacity: 0.9; }
+
+/* ============================================================ */
+/* ÉCRAN RÉCAPITULATIF                                         */
+/* ============================================================ */
+
+#review .review-wrapper {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+#review h2 { margin-bottom: 1.2rem; font-size: 1.5rem; }
+
+.review-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.review-q { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
+
+.review-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.review-opt {
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+}
+
+/* Couleur selon résultat */
+.review-opt.r-correct { border-color: var(--green); color: var(--green); } /* Bonne réponse */
+.review-opt.r-wrong   { border-color: var(--red);   color: var(--red);   } /* Mauvais choix */
+.review-opt.r-missed  { border-color: var(--gold);  color: var(--gold);  } /* Bonne réponse non choisie */
+
+.review-meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; }
+
+/* ============================================================ */
+/* CONFETTIS (effet visuel de victoire)                        */
+/* ============================================================ */
+
+.confetti-p {
+  position: fixed;  /* Positionné par rapport à la fenêtre */
+  width: 8px;
+  height: 8px;
+  top: -10px;       /* Commence hors de l'écran en haut */
+  border-radius: 2px;
+  pointer-events: none; /* Ne bloque pas les clics */
+  z-index: 9999;    /* Au-dessus de tout */
+  animation: fall 3s ease-in forwards;
+}
+
+/* Animation de chute et rotation */
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle du Mot Caché</title>
+
+  <!-- 
+    THIS LINE attaches your CSS file.
+    href="style.css" means "look for style.css in the same folder"
+  -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- All your HTML content here (the screens, buttons, etc.) -->
+  <!-- Copy only the content inside <body>...</body> from the original file -->
+
+  <div id="home" class="screen active">
+    <div class="top-home">
+      <button class="icon-btn" id="lb-btn">🏆 Classement</button>
+    </div>
+    <h1 class="home-title">Puzzle du <span>Mot Caché</span></h1>
+    <p class="home-sub">Répondez aux questions pour assembler le puzzle et deviner le mot mystère !</p>
+    <p class="section-title">Mode de jeu</p>
+    <div class="mode-cards">
+      <div class="mode-card selected" id="mode-theme" onclick="selectMode('theme')">
+        <div class="icon">🎨</div>
+        <h3>Choisir un thème</h3>
+        <p>Sélectionnez une catégorie de votre choix</p>
+      </div>
+      <div class="mode-card" id="mode-random" onclick="selectMode('random')">
+        <div class="icon">🎲</div>
+        <h3>Surprise !</h3>
+        <p>Un mot caché aléatoire toutes catégories</p>
+      </div>
+    </div>
+    <div id="theme-section">
+      <p class="section-title">Choisir un thème</p>
+      <div class="theme-grid" id="theme-grid"></div>
+    </div>
+    <p class="section-title">Difficulté</p>
+    <div class="diff-row">
+      <button class="diff-btn selected" data-diff="easy">😊 Facile</button>
+      <button class="diff-btn" data-diff="medium">🎯 Moyen</button>
+      <button class="diff-btn" data-diff="hard">🔥 Difficile</button>
+    </div>
+    <button class="play-btn" id="play-btn">🚀 Jouer</button>
+  </div>
+
+  <div id="game" class="screen">
+    <div class="top-bar">
+      <div class="stat-pill timer-pill">⏱ <b id="timer-val">30</b>s</div>
+      <div class="stat-pill">⭐ <b id="score-val">0</b> pts</div>
+      <div class="stat-pill">🧩 <b id="puzzle-count">0</b>/12</div>
+      <div class="stat-pill">Q<b id="q-num">1</b>/12</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="prog-bar" style="width:0%"></div>
+      </div>
+      <button class="icon-btn" onclick="goHome()">✕</button>
+    </div>
+    <div class="word-display" id="word-display">_ _ _ _ _ _ _ _</div>
+    <div class="puzzle-section">
+      <div class="puzzle-title">
+        <span>Puzzle — assemblez les indices</span>
+        <span id="puzzle-label"></span>
+      </div>
+      <div class="puzzle-grid" id="puzzle-grid"></div>
+    </div>
+    <div class="q-section">
+      <div class="q-header">
+        <span class="q-badge" id="q-badge">Général</span>
+        <span class="q-num" id="q-num-label">Question 1 / 12</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="action-bar">
+        <button class="help-btn" id="help-btn" onclick="useHelp()">💡 Aide</button>
+        <span class="help-count" id="help-count">(1ère aide gratuite)</span>
+        <button class="next-btn" id="next-btn" onclick="nextQ()">Suivant ▶</button>
+      </div>
+    </div>
+    <div class="guess-section">
+      <h3>🔍 Devinez le mot caché (à tout moment !)</h3>
+      <div class="guess-row">
+        <input type="text" class="guess-input" id="guess-input" placeholder="Votre réponse...">
+        <button class="guess-btn" onclick="checkGuess()">Deviner</button>
+      </div>
+      <div class="guess-fb" id="guess-fb"></div>
+    </div>
+  </div>
+
+  <div id="end" class="screen">
+    <div class="end-trophy" id="end-trophy">🏆</div>
+    <h2 id="end-title">Félicitations !</h2>
+    <p id="end-sub"></p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="val" id="e-score">0</div><div class="lbl">Points</div></div>
+      <div class="stat-card"><div class="val" id="e-pct">0%</div><div class="lbl">Réussite</div></div>
+      <div class="stat-card"><div class="val" id="e-correct">0/12</div><div class="lbl">Bonnes réponses</div></div>
+      <div class="stat-card"><div class="val" id="e-best">0</div><div class="lbl">Meilleur score</div></div>
+    </div>
+    <div class="badges" id="end-badges"></div>
+    <div class="end-actions">
+      <button class="end-btn primary" onclick="startGame()">🔄 Rejouer</button>
+      <button class="end-btn secondary" onclick="showReview()">📋 Revoir les questions</button>
+      <button class="end-btn secondary" onclick="goHome()">🏠 Accueil</button>
+    </div>
+  </div>
+
+  <div id="review" class="screen">
+    <div class="review-wrapper">
+      <h2>📋 Récapitulatif des questions</h2>
+      <div id="review-list"></div>
+      <button class="end-btn secondary" onclick="showEnd()">← Retour aux résultats</button>
+    </div>
+  </div>
+
+  <!-- 
+    THIS LINE attaches your JS file.
+    src="game.js" means "look for game.js in the same folder"
+    ALWAYS at the bottom, just before </body>
+  -->
+  <script src="game.js"></script>
+
+</body>
+</html>
